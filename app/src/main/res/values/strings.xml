@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">BuildHabits</string>
+    <string name="app_motto">"Neurons that fire together wire together" - Donald Hebb</string>
+    <string name="habit_name">Habit:</string>
+    <string name="habit_name_hint">ex: Reading</string>
+    <string name="habit_trigger">Trigger:</string>
+    <string name="habit_trigger_hint">ex: book placed next to bed</string>
+    <string name="habit_action">Action:</string>
+    <string name="habit_action_hint">ex: read 5 minutes, reflect 5 minutes</string>
+    <string name="habit_reward">Reward:</string>
+    <string name="habit_reward_hint">ex: mark ✅ on the tracker/feel accomplished</string>
+    <string name="habit_objective">Objective:</string>
+    <string name="habit_objective_hint">ex: build daily reading routine</string>
+    <string name="habit_completion">Completed </string>
+</resources>
