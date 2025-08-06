@@ -1,4 +1,4 @@
-package net.rolandbrt.buildhabits;
+package net.rolandbrt.buildhabits.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +8,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import net.rolandbrt.buildhabits.R;
+import net.rolandbrt.buildhabits.models.Habit;
 
 public class HabitRowAdapter extends RecyclerView.Adapter<HabitRowAdapter.ViewHolder> {
 
@@ -34,7 +37,7 @@ public class HabitRowAdapter extends RecyclerView.Adapter<HabitRowAdapter.ViewHo
         }
 
         public void bind(int count, boolean done) {
-            dayText.setText("Day " + count);
+            dayText.setText("Day " + (count + 1));
             doneCheck.setChecked(done);
         }
     }

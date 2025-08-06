@@ -1,4 +1,6 @@
-package net.rolandbrt.buildhabits;
+package net.rolandbrt.buildhabits.models;
+
+import net.rolandbrt.buildhabits.utils.Util;
 
 import java.io.Serializable;
 

@@ -10,6 +10,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import net.rolandbrt.buildhabits.adapters.HabitAdapter;
+import net.rolandbrt.buildhabits.helpers.HabitDatabaseHelper;
+import net.rolandbrt.buildhabits.models.Habit;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,6 +33,16 @@ public class MainActivity extends AppCompatActivity {
                         if (position != -1) {
                             habits.set(position, updatedHabit);
                             adapter.notifyItemChanged(position);
+                        }
+                    }
+                } else if (result.getResultCode() == RESULT_FIRST_USER && result.getData() != null) {
+                    int deletedId = result.getData().getIntExtra("deletedHabitId", -1);
+                    if (deletedId != -1) {
+                        db.deleteHabit(deletedId);
+                        int position = getPositionById(deletedId);
+                        if (position != -1) {
+                            habits.remove(position);
+                            adapter.notifyItemRemoved(position);
                         }
                     }
                 }
@@ -58,11 +72,10 @@ public class MainActivity extends AppCompatActivity {
             habits.add(habit);
             db.insertHabit(habit);
             adapter.notifyItemChanged(habit.getId());
-            Intent intent = new Intent(MainActivity.this, HabitActivity.class);
+            Intent intent = new Intent(MainActivity.this, HabitAddActivity.class);
             intent.putExtra("habit", habit);
             habitEditorLauncher.launch(intent);
         });
-
     }
 
     private int getPositionById(int id) {

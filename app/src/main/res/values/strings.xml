@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">BuildHabits</string>
-    <string name="app_motto">"Neurons that fire together wire together" - Donald Hebb</string>
+    <string name="app_motto">\"Neurons that fire together wire together\" \n- Donald Hebb -</string>
     <string name="habit_name">Habit:</string>
     <string name="habit_name_hint">ex: Reading</string>
     <string name="habit_trigger">Trigger:</string>

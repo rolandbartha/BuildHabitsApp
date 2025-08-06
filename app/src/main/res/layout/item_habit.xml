@@ -4,28 +4,72 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@android:color/white"
-        android:orientation="horizontal"
-        android:weightSum="2"
+        android:orientation="vertical"
         android:padding="20dp"
         android:clickable="true">
+
+    <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2">
 
         <TextView
                 android:id="@+id/nameText"
                 android:text="Habit"
                 android:textStyle="bold"
+                android:textColor="@color/black"
                 android:layout_weight="1"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textSize="30sp" />
+                android:textSize="40sp" />
 
         <TextView
                 android:id="@+id/percentageText"
                 android:layout_weight="1"
                 android:text="1%"
-                android:layout_width="wrap_content"
+                android:textStyle="bold"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textSize="30sp"
+                android:textSize="40sp"
                 android:textColor="@color/red"
-                android:textAlignment="textEnd"
-                android:textStyle="bold" />
+                android:textAlignment="textEnd" />
+    </LinearLayout>
+
+    <TextView
+            android:id="@+id/triggerText"
+            android:text="Trigger"
+            android:textColor="@color/black"
+            android:layout_marginStart="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp" />
+
+    <TextView
+            android:id="@+id/actionText"
+            android:text="Action"
+            android:textColor="@color/black"
+            android:layout_marginStart="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp" />
+
+    <TextView
+            android:id="@+id/rewardText"
+            android:text="Reward"
+            android:textColor="@color/black"
+            android:layout_marginStart="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp" />
+
+    <TextView
+            android:id="@+id/objectiveText"
+            android:text="Objective"
+            android:textColor="@color/black"
+            android:layout_marginStart="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp" />
+
 </LinearLayout>

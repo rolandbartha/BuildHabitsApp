@@ -1,4 +1,4 @@
-package net.rolandbrt.buildhabits;
+package net.rolandbrt.buildhabits.utils;
 
 import java.text.DecimalFormat;
 

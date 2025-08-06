@@ -1,116 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:orientation="vertical"
-        android:padding="20dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true">
-
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-        <TextView
-                android:text="@string/habit_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="18sp"
-                android:layout_marginEnd="10dp"/>
-
-        <EditText
-                android:id="@+id/editNameText"
-                android:hint="@string/habit_name_hint"
-                android:inputType="textUri"
-                android:textAlignment="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp" />
-    </LinearLayout>
-
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-        <TextView
-                android:text="@string/habit_trigger"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="18sp"
-                android:layout_marginEnd="10dp"/>
-
-        <EditText
-                android:id="@+id/editTriggerText"
-                android:hint="@string/habit_trigger_hint"
-                android:inputType="textUri"
-                android:textAlignment="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginEnd="10dp"/>
-    </LinearLayout>
-
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-        <TextView
-                android:text="@string/habit_action"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="18sp"
-                android:layout_marginEnd="10dp"/>
-
-        <EditText
-                android:id="@+id/editActionText"
-                android:hint="@string/habit_action_hint"
-                android:inputType="textUri"
-                android:textAlignment="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp" />
-    </LinearLayout>
-
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-        <TextView
-                android:text="@string/habit_reward"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="18sp"
-                android:layout_marginEnd="10dp"/>
-
-        <EditText
-                android:id="@+id/editRewardText"
-                android:hint="@string/habit_reward_hint"
-                android:inputType="textUri"
-                android:textAlignment="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp" />
-    </LinearLayout>
-
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-        <TextView
-                android:text="@string/habit_objective"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="18sp"
-                android:layout_marginEnd="10dp"/>
-
-        <EditText
-                android:id="@+id/editObjectiveText"
-                android:hint="@string/habit_objective_hint"
-                android:inputType="textUri"
-                android:textAlignment="center"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp" />
-    </LinearLayout>
 
     <LinearLayout
             android:layout_width="match_parent"
@@ -118,11 +11,13 @@
             android:gravity="center">
 
         <TextView
-                android:text="@string/habit_completion"
+                android:id="@+id/nameText"
+                android:text="Name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="25sp"
                 android:textStyle="bold"
+                android:textColor="@color/black"
                 android:layout_marginEnd="5dp" />
 
         <TextView
@@ -153,12 +48,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:weightSum="2">
+            android:weightSum="3">
 
         <Button
                 android:id="@+id/button_save"
                 android:text="Save"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textSize="16sp"
@@ -166,10 +61,19 @@
 
         <Button
                 android:id="@+id/button_back"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Back"
+                android:textSize="16sp"
+                android:backgroundTint="#FFC107" />
+
+        <Button
+                android:id="@+id/button_delete"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Delete"
                 android:textSize="16sp"
                 android:backgroundTint="#eb4034" />
     </LinearLayout>

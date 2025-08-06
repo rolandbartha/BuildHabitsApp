@@ -2,18 +2,18 @@ package net.rolandbrt.buildhabits;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import net.rolandbrt.buildhabits.adapters.HabitRowAdapter;
+import net.rolandbrt.buildhabits.models.Habit;
+
 public class HabitActivity extends AppCompatActivity {
     private Habit habit;
 
-    private EditText name, trigger, action, reward, objective;
     private TextView completion;
 
     @Override
@@ -23,11 +23,7 @@ public class HabitActivity extends AppCompatActivity {
 
         habit = (Habit) getIntent().getSerializableExtra("habit");
 
-        name = findViewById(R.id.editNameText);
-        trigger = findViewById(R.id.editTriggerText);
-        action = findViewById(R.id.editActionText);
-        reward = findViewById(R.id.editRewardText);
-        objective = findViewById(R.id.editObjectiveText);
+        TextView name = findViewById(R.id.nameText);
 
         completion = findViewById(R.id.completionText);
 
@@ -40,26 +36,19 @@ public class HabitActivity extends AppCompatActivity {
             }));
 
             name.setText(habit.getName());
-            trigger.setText(habit.getTrigger());
-            action.setText(habit.getAction());
-            reward.setText(habit.getReward());
-            objective.setText(habit.getObjective());
             completion.setText(habit.getCompletion());
         }
-
-        Button saveButton = findViewById(R.id.button_save);
-        findViewById(R.id.button_back).setOnClickListener(v -> finish());
-
-        saveButton.setOnClickListener(v -> {
-            habit.setName(name.getText().toString());
-            habit.setTrigger(trigger.getText().toString());
-            habit.setAction(action.getText().toString());
-            habit.setReward(reward.getText().toString());
-            habit.setObjective(objective.getText().toString());
-
+        findViewById(R.id.button_save).setOnClickListener(v -> {
             Intent result = new Intent();
             result.putExtra("habit", habit);
             setResult(RESULT_OK, result);
+            finish();
+        });
+        findViewById(R.id.button_back).setOnClickListener(v -> finish());
+        findViewById(R.id.button_delete).setOnClickListener(v -> {
+            Intent resultIntent = new Intent();
+            resultIntent.putExtra("deletedHabitId", habit.getId());
+            setResult(RESULT_FIRST_USER, resultIntent);
             finish();
         });
     }

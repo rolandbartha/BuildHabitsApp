@@ -1,10 +1,13 @@
-package net.rolandbrt.buildhabits;
+package net.rolandbrt.buildhabits.helpers;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import net.rolandbrt.buildhabits.models.Habit;
+import net.rolandbrt.buildhabits.utils.Util;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package net.rolandbrt.buildhabits;
+package net.rolandbrt.buildhabits.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,6 +7,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import net.rolandbrt.buildhabits.R;
+import net.rolandbrt.buildhabits.models.Habit;
 
 import java.util.List;
 
@@ -25,17 +28,25 @@ public class HabitAdapter extends RecyclerView.Adapter<HabitAdapter.ViewHolder> 
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView nameText, percentageText;
+        TextView nameText, percentageText, triggerText, actionText, rewardText,objectiveText;
 
         public ViewHolder(View view) {
             super(view);
             nameText = view.findViewById(R.id.nameText);
             percentageText = view.findViewById(R.id.percentageText);
+            triggerText = view.findViewById(R.id.triggerText);
+            actionText = view.findViewById(R.id.actionText);
+            rewardText = view.findViewById(R.id.rewardText);
+            objectiveText = view.findViewById(R.id.objectiveText);
         }
 
         public void bind(Habit habit) {
             nameText.setText(habit.getName());
             percentageText.setText(habit.getCompletion());
+            triggerText.setText(habit.getTrigger());
+            actionText.setText(habit.getAction());
+            rewardText.setText(habit.getReward());
+            objectiveText.setText(habit.getObjective());
         }
     }
 
