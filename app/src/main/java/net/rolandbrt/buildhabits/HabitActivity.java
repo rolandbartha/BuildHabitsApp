@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import net.rolandbrt.buildhabits.adapters.HabitRowAdapter;
+import net.rolandbrt.buildhabits.adapters.HabitDayAdapter;
 import net.rolandbrt.buildhabits.models.Habit;
 
 public class HabitActivity extends AppCompatActivity {
@@ -31,7 +31,7 @@ public class HabitActivity extends AppCompatActivity {
 
         if (habit != null) {
             tableGrid.setLayoutManager(new LinearLayoutManager(this));
-            tableGrid.setAdapter(new HabitRowAdapter(habit, (position, value) -> {
+            tableGrid.setAdapter(new HabitDayAdapter(habit, (position, value) -> {
                 completion.setText(habit.getCompletion());
             }));
 

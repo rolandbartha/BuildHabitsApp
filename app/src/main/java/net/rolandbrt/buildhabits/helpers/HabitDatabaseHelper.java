@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
 
 import net.rolandbrt.buildhabits.models.Habit;
 import net.rolandbrt.buildhabits.utils.Util;
@@ -14,7 +15,7 @@ import java.util.List;
 
 public class HabitDatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "habits.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 4;
 
     public static final String TABLE_HABITS = "habits";
 
@@ -44,6 +45,7 @@ public class HabitDatabaseHelper extends SQLiteOpenHelper {
     // CRUD Methods
 
     public void insertHabit(Habit habit) {
+        Log.d("db_insert", habit.toString());
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put("name", habit.getName());
@@ -52,7 +54,8 @@ public class HabitDatabaseHelper extends SQLiteOpenHelper {
         values.put("reward", habit.getReward());
         values.put("objective", habit.getObjective());
         values.put("days", Util.serializeBooleanArray(habit.getDays()));
-        db.insert(TABLE_HABITS, null, values);
+        int id = (int) db.insert(TABLE_HABITS, null, values);
+        habit.setId(id);
         db.close();
     }
 
@@ -71,6 +74,7 @@ public class HabitDatabaseHelper extends SQLiteOpenHelper {
                         cursor.getString(cursor.getColumnIndexOrThrow("objective")),
                         Util.deserializeBooleanArray(cursor.getString(cursor.getColumnIndexOrThrow("days")))
                 );
+                Log.d("db_all", habit.toString());
                 habits.add(habit);
             } while (cursor.moveToNext());
         }
@@ -81,6 +85,7 @@ public class HabitDatabaseHelper extends SQLiteOpenHelper {
     }
 
     public void updateHabit(Habit habit) {
+        Log.d("db_update", habit.toString());
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put("name", habit.getName());

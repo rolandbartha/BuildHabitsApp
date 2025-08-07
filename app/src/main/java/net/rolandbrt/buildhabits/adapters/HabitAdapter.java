@@ -1,5 +1,6 @@
 package net.rolandbrt.buildhabits.adapters;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,7 +55,7 @@ public class HabitAdapter extends RecyclerView.Adapter<HabitAdapter.ViewHolder> 
     @Override
     public HabitAdapter.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_habit, parent, false);
+                .inflate(R.layout.habit_item, parent, false);
         return new ViewHolder(view);
     }
 

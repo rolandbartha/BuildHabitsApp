@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import net.rolandbrt.buildhabits.R;
 import net.rolandbrt.buildhabits.models.Habit;
 
-public class HabitRowAdapter extends RecyclerView.Adapter<HabitRowAdapter.ViewHolder> {
+public class HabitDayAdapter extends RecyclerView.Adapter<HabitDayAdapter.ViewHolder> {
 
     public interface CheckListener {
         void onChange(int position, boolean value);
@@ -21,7 +21,7 @@ public class HabitRowAdapter extends RecyclerView.Adapter<HabitRowAdapter.ViewHo
     private final Habit habit;
     private final CheckListener listener;
 
-    public HabitRowAdapter(Habit habit, CheckListener listener) {
+    public HabitDayAdapter(Habit habit, CheckListener listener) {
         this.habit = habit;
         this.listener = listener;
     }
@@ -44,14 +44,14 @@ public class HabitRowAdapter extends RecyclerView.Adapter<HabitRowAdapter.ViewHo
 
     @NonNull
     @Override
-    public HabitRowAdapter.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+    public HabitDayAdapter.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.row_habit, parent, false);
-        return new HabitRowAdapter.ViewHolder(view);
+                .inflate(R.layout.habit_day, parent, false);
+        return new HabitDayAdapter.ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(HabitRowAdapter.ViewHolder holder, int position) {
+    public void onBindViewHolder(HabitDayAdapter.ViewHolder holder, int position) {
         boolean done = habit.getDays()[position];
         holder.doneCheck.setOnCheckedChangeListener(null);
         holder.bind(position, done);

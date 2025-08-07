@@ -2,6 +2,7 @@ package net.rolandbrt.buildhabits;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -26,13 +27,23 @@ public class MainActivity extends AppCompatActivity {
     private final ActivityResultLauncher<Intent> habitEditorLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    Habit updatedHabit = (Habit) result.getData().getSerializableExtra("habit");
-                    if (updatedHabit != null) {
-                        db.updateHabit(updatedHabit);
-                        int position = getPositionById(updatedHabit.getId());
-                        if (position != -1) {
-                            habits.set(position, updatedHabit);
+                    Habit habit = (Habit) result.getData().getSerializableExtra("habit");
+                    if (habit != null) {
+                        int position;
+                        if (habit.getId() > 0 &&
+                                (position = getPositionById(habit.getId())) != -1) {
+                            habits.set(position, habit);
+                            db.updateHabit(habit);
                             adapter.notifyItemChanged(position);
+                            Log.d("update", "id: " + habit.getId() + " " + position);
+                        } else if (habit.getId() == 0) {
+                            habits.add(habit);
+                            db.insertHabit(habit);
+                            position = getPositionById(habit.getId());
+                            if (position != -1) {
+                                adapter.notifyItemInserted(position);
+                                Log.d("insert", "id: " + habit.getId() + " " + position);
+                            }
                         }
                     }
                 } else if (result.getResultCode() == RESULT_FIRST_USER && result.getData() != null) {
@@ -43,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
                         if (position != -1) {
                             habits.remove(position);
                             adapter.notifyItemRemoved(position);
+                            Log.d("remove", "id: " + deletedId + " " + position);
                         }
                     }
                 }
@@ -57,7 +69,7 @@ public class MainActivity extends AppCompatActivity {
         habits.addAll(db.getAllHabits());
 
         adapter = new HabitAdapter(habits, (habit) -> {
-            Intent intent = new Intent(MainActivity.this, HabitActivity.class);
+            Intent intent = new Intent(this, HabitActivity.class);
             intent.putExtra("habit", habit);
             habitEditorLauncher.launch(intent);
         });
@@ -69,10 +81,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.addHabitButton).setOnClickListener(v -> {
             Habit habit = new Habit();
             habit.setDays(new boolean[30]);
-            habits.add(habit);
-            db.insertHabit(habit);
-            adapter.notifyItemChanged(habit.getId());
-            Intent intent = new Intent(MainActivity.this, HabitAddActivity.class);
+            Intent intent = new Intent(this, HabitAddActivity.class);
             intent.putExtra("habit", habit);
             habitEditorLauncher.launch(intent);
         });
