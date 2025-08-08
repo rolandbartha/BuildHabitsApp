@@ -26,10 +26,10 @@ Create any habit you want, track progress daily, and stay motivated!
 ## Screenshots
 
 <div align="center">
-  <img src="docs/loading.png" width="200" />
-  <img src="docs/main.png" width="200" />
-  <img src="docs/habit_view.png" width="200" />
-  <img src="docs/habit_add.png" width="200" />
+  <img src="docs/loading.png" width="175" />
+  <img src="docs/main.png" width="175" />
+  <img src="docs/habit_view.png" width="175" />
+  <img src="docs/habit_add.png" width="175" />
 </div>
 
 ---

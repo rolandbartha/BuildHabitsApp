@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -45,11 +46,25 @@ public class HabitActivity extends AppCompatActivity {
             finish();
         });
         findViewById(R.id.button_back).setOnClickListener(v -> finish());
-        findViewById(R.id.button_delete).setOnClickListener(v -> {
-            Intent resultIntent = new Intent();
-            resultIntent.putExtra("deletedHabitId", habit.getId());
-            setResult(RESULT_FIRST_USER, resultIntent);
+        findViewById(R.id.button_reset).setOnClickListener(v -> {
+            habit.setDays(new boolean[habit.getDays().length]);
+            Intent result = new Intent();
+            result.putExtra("habit", habit);
+            setResult(RESULT_OK, result);
             finish();
+        });
+        findViewById(R.id.button_delete).setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Delete habit")
+                    .setMessage("Are you sure?")
+                    .setPositiveButton("Yes", (dialog, which) -> {
+                        Intent resultIntent = new Intent();
+                        resultIntent.putExtra("deletedHabitId", habit.getId());
+                        setResult(RESULT_FIRST_USER, resultIntent);
+                        finish();
+                    })
+                    .setNegativeButton("No", null)
+                    .show();
         });
     }
 }

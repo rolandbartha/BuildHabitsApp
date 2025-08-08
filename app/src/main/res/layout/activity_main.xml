@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:orientation="vertical"
-        android:padding="10dp"
+        android:layout_margin="10dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true">
@@ -16,9 +16,13 @@
             android:id="@+id/addHabitButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
             android:text="Add Habit"
-            android:textSize="20sp"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:textColor="@color/white"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textSize="20sp"
             android:backgroundTint="#2F7AB4" />
 </LinearLayout>
