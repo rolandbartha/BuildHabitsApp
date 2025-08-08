@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/item_habit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/colorBackground"
         android:orientation="horizontal"
         android:weightSum="2"
         android:padding="10dp">
 
     <TextView
             android:id="@+id/dayText"
+            android:textColor="@color/colorOnBackground"
             android:textStyle="bold"
             android:text="Day 1"
             android:textSize="30dp"
@@ -20,11 +22,11 @@
 
     <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/doneCheck"
-            android:checked="true"
             android:scaleX="1.5"
             android:scaleY="1.5"
             android:layout_weight="1"
             android:layout_width="0dp"
+            app:buttonTint="@color/green"
             android:layout_height="wrap_content"
             android:textAlignment="textEnd" />
 </LinearLayout>

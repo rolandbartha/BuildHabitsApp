@@ -3,6 +3,7 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/colorBackground"
         android:fitsSystemWindows="true">
 
     <LinearLayout
@@ -17,7 +18,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="35sp"
                 android:textStyle="bold"
-                android:textColor="@color/black"
+                android:textColor="@color/colorOnBackground"
                 android:layout_marginEnd="5dp" />
 
         <TextView
@@ -58,7 +59,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:textColor="@color/white"
+                android:textColor="?attr/backgroundColor"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:backgroundTint="#4CAF50" />
@@ -71,7 +72,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:textColor="@color/white"
+                android:textColor="?attr/backgroundColor"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:backgroundTint="#FFC107" />
@@ -84,7 +85,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:textColor="@color/white"
+                android:textColor="?attr/backgroundColor"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:backgroundTint="#398CBF" />
@@ -98,7 +99,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:textColor="@color/white"
+                android:textColor="?attr/backgroundColor"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:backgroundTint="#eb4034" />

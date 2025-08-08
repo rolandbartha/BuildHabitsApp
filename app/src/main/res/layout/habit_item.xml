@@ -3,7 +3,7 @@
         android:id="@+id/item_habit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/colorBackground"
         android:orientation="vertical"
         android:padding="10dp"
         android:clickable="true">
@@ -18,7 +18,7 @@
                 android:id="@+id/nameText"
                 android:text="Habit"
                 android:textStyle="bold"
-                android:textColor="@color/black"
+                android:textColor="@color/colorOnBackground"
                 android:textSize="35sp"
                 android:layout_weight="2"
                 android:layout_width="0dp"
@@ -38,7 +38,7 @@
 
     <TextView
             android:text="@string/habit_objective"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
 
     <TextView
             android:id="@+id/objectiveText"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
 
     <TextView
             android:text="@string/habit_trigger"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -64,7 +64,7 @@
 
     <TextView
             android:id="@+id/triggerText"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +72,7 @@
 
     <TextView
             android:text="@string/habit_action"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -81,7 +81,7 @@
 
     <TextView
             android:id="@+id/actionText"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,7 +89,7 @@
 
     <TextView
             android:text="@string/habit_reward"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -98,7 +98,7 @@
 
     <TextView
             android:id="@+id/rewardText"
-            android:textColor="@color/black"
+            android:textColor="@color/colorOnBackground"
             android:layout_marginStart="15dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
